@@ -12,7 +12,7 @@ Contains weights trained on the AVA dataset for the following models:
 ## Evaluation
 There are `evaluate_*.py` scripts which can be used to evaluate an image using a specific model. The weights for the specific model must be downloaded from the [Releases Tab](https://github.com/titu1994/neural-image-assessment/releases) and placed in the weights directory.
 
-Supports either passing a directory using `-dir` or a set of full paths of specific images using `-img` (seperate multiple image paths using spaces between them)
+Supports either passing a directory using `-dir` or a set of full paths of specific images using `-img` (separate multiple image paths using spaces between them)
 
 Supports passing an argument `-resize "true/false"` to resize each image to (224x224) or not before passing for NIMA scoring. 
 **Note** : NASNet models do not support this argument, all images **must be resized prior to scoring !**
@@ -27,7 +27,7 @@ Supports passing an argument `-resize "true/false"` to resize each image to (224
 ## Training
 The AVA dataset is required for training these models. I used 250,000 images to train and the last 5000 images to evaluate (this is not the same format as in the paper).
 
-First, ensure that the dataset is clean - no currupted JPG files etc by using the `check_dataset.py` script in the utils folder. If such currupted images exist, it will drastically slow down training since the Tensorflow Dataset buffers will constantly flush and reload on each occurance of a currupted image.
+First, ensure that the dataset is clean - no corrupted JPG files etc by using the `check_dataset.py` script in the utils folder. If such corrupted images exist, it will drastically slow down training since the Tensorflow Dataset buffers will constantly flush and reload on each occurrence of a corrupted image.
 
 Then, there are two ways of training these models.
 ### Direct-Training
@@ -38,7 +38,7 @@ Use the `train_*.py` scripts for direct training. Note, if you want to train oth
 ### Pre-Training
 If the model is too large to train directly, training can still be done in a roundabout way (as long as you are able to do inference with a batch of images with the model).
 
-**Note** : One obvious drawback of such a method is that it wont have the performance of the full model without further finetuning. 
+**Note** : One obvious drawback of such a method is that it won't have the performance of the full model without further finetuning. 
 
 This is a 3 step process:
 
